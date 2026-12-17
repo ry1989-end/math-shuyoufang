@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="数有方" />
+  <meta name="theme-color" content="#f4f8ff" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <title>数学复习 · 数有方（人教版2026秋·五年级上册）</title>
+  <style>:root {
+  --bg-1: #f4f8ff;
+  --bg-2: #eef4fb;
+  --surface: #ffffff;
+  --soft: #f8fafc;
+  --ink: #172554;
+  --muted: #5b6b84;
+  --brand: #2563eb;
+  --brand-dark: #1d4ed8;
+  --brand-soft: #dbeafe;
+  --warm: #f59e0b;
+  --warm-soft: #fef3c7;
+  --ok: #16a34a;
+  --ok-soft: #dcfce7;
+  --err: #e11d48;
+  --err-soft: #ffe4e6;
+  --border: #dbe4f2;
+  --shadow: 0 12px 30px rgba(23, 37, 84, 0.08);
+  --shadow-sm: 0 4px 12px rgba(23, 37, 84, 0.05);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 12% 10%, #ffffff 0%, transparent 45%),
+              radial-gradient(circle at 88% 12%, #dbeafe 0%, transparent 42%),
+              linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.13s ease, box-shadow 0.13s ease, background-color 0.13s ease, border-color 0.13s ease;
+}
+
+.shell {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left));
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(255,255,255,0.94);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 900;
+  font-size: 15px;
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-tag {
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+.chip-btn:hover { transform: translateY(-1px); border-color: #93c5fd; }
+.chip-btn.err-pill { background: var(--err-soft); border-color: #fecdd3; color: #be123c; }
+
+.view { display: none; animation: fadeIn 0.2s ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16.5px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-ok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  border: 2px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 11px 20px;
+  border-radius: 999px;
+}
+.btn-ghost:hover { border-color: var(--brand); color: var(--brand-dark); }
+
+/* Home Unit Directory */
+.hero-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+}
+.hero-box h1 { margin: 0 0 6px; font-size: clamp(24px, 3.6vw, 32px); font-weight: 900; }
+.hero-box p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+
+.unit-block { margin-bottom: 16px; padding: 18px 20px; }
+.unit-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.unit-head h2 { margin: 0; font-size: 18px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.unit-sub { font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.topic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+.topic-card {
+  text-align: left;
+  padding: 15px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--border);
+  background: var(--soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.topic-card:hover { border-color: var(--brand); background: #eff6ff; transform: translateY(-2px); }
+.topic-card.mastered { background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%); border-color: #86efac; }
+
+.topic-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.topic-badge { font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); }
+.topic-card.mastered .topic-badge { background: var(--ok-soft); color: #166534; }
+.topic-name { font-size: 16px; font-weight: 900; color: var(--ink); }
+.topic-tag { font-size: 12.5px; color: var(--muted); }
+.step-dots { display: flex; gap: 6px; font-size: 12px; font-weight: 700; margin-top: 4px; color: var(--muted); }
+.step-dots .done { color: var(--ok); }
+
+/* 3-Step Concept View */
+.step-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.step-tab {
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--soft);
+  text-align: center;
+  font-weight: 800;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.step-tab.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+.step-tab.done { border-color: #86efac; background: var(--ok-soft); color: #166534; }
+
+/* Step 1 Lab */
+.lab-wrap {
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.lab-note { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 12px; }
+.lab-mini-lbl { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+.lab-split { display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.lab-sliders { display: flex; flex-direction: column; gap: 8px; max-width: 420px; margin: 0 auto 12px; font-size: 14px; font-weight: 700; }
+.lab-sliders input[type=range] { width: 100%; accent-color: var(--brand); height: 24px; }
+.lab-tab {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.lab-tab.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+.lab-eq-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.bar-bg { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 4px 0 8px; }
+.bar-fg { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+.rule-box {
+  background: var(--warm-soft);
+  border: 1.5px solid #fcd34d;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #78350f;
+  margin-bottom: 18px;
+}
+
+/* Step 2: 3 Tiered Questions */
+.q-card {
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  background: #fff;
+}
+.lvl-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.lvl-基础 { background: #dcfce7; color: #166534; }
+.lvl-进阶 { background: #dbeafe; color: #1d4ed8; }
+.lvl-易错 { background: #ffe4e6; color: #be123c; }
+
+.q-stem { font-size: 17.5px; font-weight: 800; line-height: 1.55; margin: 0 0 12px; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.q-opt {
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--soft);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.q-opt:not(:disabled):hover { border-color: var(--brand); background: #eff6ff; }
+.q-opt.ok { background: var(--ok-soft); border-color: var(--ok); color: #166534; }
+.q-opt.err { background: var(--err-soft); border-color: var(--err); color: #9f1239; }
+.q-exp {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #f8fafc;
+  border-left: 4px solid var(--brand);
+  display: none;
+}
+.q-exp.show { display: block; }
+
+/* Step 3: Little Teacher Feynman Card */
+.teach-box {
+  background: linear-gradient(135deg, #fffbeb 0%, #f0fdf4 100%);
+  border: 2px solid #86efac;
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 16px;
+}
+.teach-item {
+  background: #fff;
+  border: 1px solid #d1fae5;
+  border-radius: 14px;
+  padding: 13px 15px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+.teach-key {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  font-size: 14.5px;
+  line-height: 1.65;
+  display: none;
+}
+.teach-key.show { display: block; }
+
+@media (max-width: 700px) {
+  .q-opts { grid-template-columns: 1fr; }
+  .step-nav { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-pill" id="btnHomeBrand" style="cursor:pointer;">
+        <span>📐 数有方</span>
+        <span class="brand-tag">人教版2026秋 · 五上数学</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="chip-btn err-pill" id="btnWrongBook" type="button">📕 错题本 (0)</button>
+      </div>
+    </header>
+
+    <!-- 1. 单元目录页 -->
+    <section id="viewHome" class="view active">
+      <div class="card hero-box">
+        <div>
+          <h1>五上数学 · 数有方</h1>
+          <p>每个知识点过三关：<strong>① 看一点</strong>（动手拨出规律）→ <strong>② 做三道</strong>（低中高阶梯检验）→ <strong>③ 当小老师</strong>（讲给爸妈听才算真懂）。</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12.5px; color:var(--muted); font-weight:700;">全册知识点已搞透</div>
+          <div style="font-size:26px; font-weight:900; color:var(--brand-dark);" id="homeMastered">0 / 19</div>
+        </div>
+      </div>
+      <div id="unitList"></div>
+    </section>
+
+    <!-- 2. 知识点三关学习页 -->
+    <section id="viewTopic" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:var(--brand-dark);" id="tpUnitLabel">第一单元</div>
+            <h2 style="margin:2px 0 0; font-size:22px; font-weight:900;" id="tpTitle">知识点标题</h2>
+          </div>
+          <button class="chip-btn" id="btnBackHome" type="button">← 返回目录</button>
+        </div>
+
+        <div class="step-nav">
+          <button class="step-tab" id="tabStep1" type="button">① 看一点 · 动手看规律</button>
+          <button class="step-tab" id="tabStep2" type="button">② 做三道 · 低中高检验</button>
+          <button class="step-tab" id="tabStep3" type="button">③ 当小老师 · 讲给爸妈听</button>
+        </div>
+
+        <!-- 关1：看一点 -->
+        <div id="paneStep1">
+          <div class="lab-wrap" id="labContainer"></div>
+          <div class="rule-box" id="ruleBox"></div>
+          <div style="text-align:center;">
+            <button class="btn-primary" id="btnToStep2" type="button">规律看明白啦！去做三道题 →</button>
+          </div>
+        </div>
+
+        <!-- 关2：做三道 -->
+        <div id="paneStep2" style="display:none;">
+          <div id="quizContainer"></div>
+          <div style="text-align:center; margin-top:14px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn-ghost" id="btnRedo3" type="button">🔄 重做这三道</button>
+            <button class="btn-primary" id="btnToStep3" type="button">去当小老师，讲给爸妈听 →</button>
+          </div>
+        </div>
+
+        <!-- 关3：当小老师 -->
+        <div id="paneStep3" style="display:none;">
+          <div class="teach-box">
+            <div style="font-size:18px; font-weight:900; color:#166534; margin-bottom:4px;">🎓 小老师开讲时间！</div>
+            <p style="margin:0 0 10px; font-size:14px; color:var(--muted);">把下面这两件事用自己的话讲给爸爸或妈妈听，能讲清楚才算真正搞透：</p>
+            <div id="teachPrompts"></div>
+            <div style="margin-top:14px;">
+              <button class="chip-btn" id="btnToggleKey" type="button">👀 家长展开核对要点</button>
+              <div class="teach-key" id="teachKey"></div>
+            </div>
+          </div>
+          <div style="text-align:center; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn-ok" id="btnGrantBadge" type="button">🏆 讲明白啦！点亮「已搞透」勋章</button>
+            <button class="btn-ghost" id="btnNextTopic" type="button">下一个知识点 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 错题本 -->
+    <section id="viewWrong" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:23px;">📕 数学错题本</h2>
+            <p style="margin:0; font-size:14px; color:var(--muted);">做错的题自动收在这里，重做答对就自动消灭！</p>
+          </div>
+          <button class="btn-ghost" id="btnWrongBack" type="button">返回目录</button>
+        </div>
+        <div id="wrongList"></div>
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="chip-btn" id="btnExport" type="button">📤 导出学习记录</button>
+          <button class="chip-btn" id="btnImport" type="button">📂 恢复学习记录</button>
+          <input type="file" id="fileImport" accept=".json,application/json" style="display:none;" />
+          <button class="chip-btn" id="btnReset" type="button" style="color:var(--err);">🗑️ 重置进度</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>window.__MATH_UNITS__ = [{"unit":1,"unitTitle":"第一单元 · 观察简单组合体","unitIcon":"🧊","unitSub":"三视图匹配 · 反推小正方体个数","topics":[{"id":"m1-1","title":"从不同方向观察组合体","tag":"看清前、上、左三视图","lab":"cube_views","rule":"观察小正方体拼成的组合体，通常看「前面、上面、左面」三个方向：前面看列数和每列最高层数，上面看底层占了哪些格子，左面看排数和每排最高层数。","questions":[{"lvl":"基础","q":"把 3 个小正方体横着排成一排，从前面看是 3 个横向相连的正方形，那从左面看有几个正方形？","opts":["1 个","2 个","3 个","4 个"],"ans":0,"exp":"3 个正方体横着排成一排，只有 1 排 1 层，从左面看后面两个被挡住了，只能看到 1 个正方形。"},{"lvl":"进阶","q":"一个组合体底层横向摆 3 块，在最左边那块上面再叠 1 块（共 4 块）。从上面看，看到的图形是什么样？","opts":["竖着 2 个正方形","横着 3 个相连的正方形","田字格 4 个正方形","L 形 4 个正方形"],"ans":1,"exp":"从上面看只看底层占了哪些位置，上面叠的那块和底层左边重叠，所以从上面看还是横着 3 个正方形。"},{"lvl":"易错","q":"一个组合体从前面看是「左列 2 层、右列 1 层」，如果只在左列后面再添 1 个小正方体，从前面看会怎样？","opts":["变成 3 列","左列变成 3 层","形状完全不变","右列变成 2 层"],"ans":2,"exp":"新添的方块藏在左列 2 层后面，高度没超过左列，从前面看会被完全挡住，所以前面视图不变！"}],"teachPrompts":["为什么把方块藏在「前面那块」的背后，从前面看形状会不变？","看「上面」时，叠在第二层的方块会让看到的格子变多吗？为什么？"],"teachKey":"① 前面看每列最高高度，背后不超过前面就会被挡住；② 上面只看占地轮廓，正上方叠加不增加占地格子。"},{"id":"m1-2","title":"根据三视图推算小正方体个数","tag":"最少几块？最多几块？","lab":"cube_count","rule":"只给一个方向视图，拼法有很多种；给齐「上面（定占地）+ 前面（定各列最高）+ 左面（定各排最高）」，就能推算出最少和最多各需要多少块！","questions":[{"lvl":"基础","q":"一个立体图形从上面看是 2×2 的「田」字（4 个格），且每格都只有 1 层，它一共用了几块小正方体？","opts":["2 块","3 块","4 块","5 块"],"ans":2,"exp":"从上面看占 4 格，说明底层一定有 4 块，又只有 1 层，所以一共 4 块。"},{"lvl":"进阶","q":"从上面看占 2×2 共 4 个格，从前面和左面看都是「2 列 2 层（全满）」。搭成这样至少需要几块小正方体？","opts":["4 块","5 块","6 块","8 块"],"ans":2,"exp":"底层 4 格必须铺满（4 块）；第二层只要在对角线的 2 个格各放 1 块，就能同时让前视图和左视图全满 2 层，最少 4+2=6 块！"},{"lvl":"易错","q":"接上题：从上面看占 2×2（4 格），从前面看和左面看都是 2×2 全满，最多能放几块小正方体？","opts":["6 块","7 块","8 块","9 块"],"ans":2,"exp":"4 个位置最高都可以放到 2 层，4×2 = 8 块（即一个 2×2×2 的大正方体）。"}],"teachPrompts":["推算方块个数时，为什么一定要先看「上面」的视图？","为什么 2×2 底座、前左都满 2 层，最少只需要 6 块而不是 8 块？"],"teachKey":"① 上面视图锁定了底层哪些格有方块（地基）；② 第二层放对角线 2 块，就能在前后左右都“撑起”2 层高度，4+2=6 块。"}]},{"unit":2,"unitTitle":"第二单元 · 小数乘法","unitIcon":"✖️","unitSub":"算理与补0 · 积的大小规律 · 运算律巧算","topics":[{"id":"m2-1","title":"小数乘法的算理与小数点定位","tag":"先当整数乘，再数总小数位","lab":"dec_mul","rule":"算小数乘法分三步：① 先按整数乘法算出积；② 数一数两个因数一共有几位小数，就从积的右边起数出几位点上小数点；③ 位数不够在前面用 0 补足，末尾多余的 0 记得划掉。","questions":[{"lvl":"基础","q":"已知 24 × 15 = 360，那么 2.4 × 1.5 的积是多少？","opts":["36","3.6","0.36","360"],"ans":1,"exp":"两个因数共有 1+1=2 位小数，360 从右向左数两位点小数点得 3.60，去掉末尾 0 就是 3.6。"},{"lvl":"进阶","q":"计算 0.16 × 0.05，积应该是多少？","opts":["0.8","0.08","0.008","0.0008"],"ans":2,"exp":"16×5=80；两因数共有 2+2=4 位小数，80 只有两位，前面补两个 0 点上小数点得 0.0080，化简为 0.008！"},{"lvl":"易错","q":"判断：计算小数乘法时，先去掉积末尾的 0，再点小数点。这种做法对吗？","opts":["对，这样算得更快","不对，必须先点小数点，再去掉小数部分末尾的 0","只有小数乘整数时才对","什么时候都能先去 0"],"ans":1,"exp":"大坑预警！如 0.16×0.05，16×5=80，如果先去 0 变 8 再数 4 位就会错成 0.0008！必须先点小数点再去末尾 0。"}],"teachPrompts":["请拿 0.16 × 0.05 举例，讲讲为什么「不能先划 0 再点小数点」？","积的位数不够点小数点时，要在哪边补 0？"],"teachKey":"① 必须先按两因数小数位数之和从右往左点小数点，再去小数部分末尾的 0；② 位数不够在左边（前面）补 0。"},{"id":"m2-2","title":"积与因数的大小规律","tag":"乘大于1变大，乘小于1变小","lab":"mul_scale","rule":"一个数（0 除外）：乘一个大于 1 的数，积比原来的数大；乘 1，积不变；乘一个小于 1 的数，积比原来的数小！不用死算就能秒判大小。","questions":[{"lvl":"基础","q":"不计算，比较大小：4.8 × 0.96 ○ 4.8，圆圈里应填？","opts":[">","<","=","无法判断"],"ans":1,"exp":"因为 0.96 < 1，一个非零数乘小于 1 的数，积比原数小，所以填 <。"},{"lvl":"进阶","q":"下列算式中，得数一定大于 3.5 的是哪一个？","opts":["3.5 × 0.99","3.5 × 1.0","3.5 × 1.02","0 × 3.5"],"ans":2,"exp":"只有 1.02 > 1，所以 3.5 × 1.02 > 3.5。"},{"lvl":"易错","q":"如果 a × 0.85 = b × 1.2（a、b 都大于 0），那么 a 和 b 谁更大？","opts":["a > b","a < b","a = b","无法比较"],"ans":0,"exp":"乘积相等时，乘的数越小，原来的数反而越大！0.85 < 1.2，所以 a > b（也可代入 a=1.2, b=0.85 秒验）。"}],"teachPrompts":["为什么规律里一定要加上「0 除外」三个字？","a × 0.85 = b × 1.2，怎么用「代入数字」的办法给爸妈讲明白谁更大？"],"teachKey":"① 0 乘任何数都得 0，不满足变大变小；② 设乘积相等或令 a=1.2、b=0.85，乘小数要补齐才能相等，所以 a 更大。"},{"id":"m2-3","title":"整数乘法运算律推广到小数","tag":"2.5×4=10 · 1.25×8=10 · 分配律","lab":"mul_tricks","rule":"乘法交换律、结合律和分配律对小数全部适用！牢记两对黄金搭档：2.5 × 4 = 10、1.25 × 8 = 10；遇到 10.1 或 9.9，拆成 (10+0.1) 或 (10-0.1) 用乘法分配律！","questions":[{"lvl":"基础","q":"简便计算 0.25 × 3.7 × 4，最巧的第一步是？","opts":["先算 0.25 × 3.7","先算 3.7 × 4","交换凑整：0.25 × 4 × 3.7","拆成 0.2 + 0.05"],"ans":2,"exp":"利用乘法交换律，0.25 × 4 = 1，再乘 3.7 直接口算得 3.7！"},{"lvl":"进阶","q":"用乘法分配律巧算 1.25 × 8.8，下面拆法正确的是？","opts":["1.25 × 8 + 0.8","1.25 × 8 + 1.25 × 0.8","1.25 × 8 × 0.8","1.25 × 8 + 8"],"ans":1,"exp":"8.8 = 8 + 0.8，用分配律要分别乘 1.25：1.25×8 + 1.25×0.8 = 10 + 1 = 11（也可以拆 1.25×8×1.1 = 11）。"},{"lvl":"易错","q":"简便计算 3.6 × 9.9 + 0.36，正确结果是？","opts":["36","3.6","36.36","35.64"],"ans":0,"exp":"把 0.36 改写成 3.6 × 0.1！原式 = 3.6 × (9.9 + 0.1) = 3.6 × 10 = 36，这是期末最爱考的「隐身公因数」！"}],"teachPrompts":["1.25 × (8 + 0.8) 为什么不能写成 1.25 × 8 + 0.8？","3.6 × 9.9 + 0.36 里两个数长得不一样，怎么变出一样的公因数？"],"teachKey":"① 分配律括号里每一项都要乘括号外的数；② 积不变规律：一个因数扩大10倍，另一个缩小到1/10，0.36 = 3.6 × 0.1。"}]},{"unit":3,"unitTitle":"第三单元 · 小数除法","unitIcon":"➗","unitSub":"小数点对齐与补0 · 转化除数 · 商的大小规律","topics":[{"id":"m3-1","title":"除数是整数的小数除法","tag":"商的小数点对齐 · 不够商1写0","lab":"div_int","rule":"除数是整数时：① 商的小数点必须和被除数的小数点对齐；② 整数部分不够除，商 0 点小数点再除；③ 哪一位不够商 1，就写 0 占位；④ 除到末尾有余数，添 0 继续除。","questions":[{"lvl":"基础","q":"计算 5.6 ÷ 7，正确的商是？","opts":["8","0.8","0.08","80"],"ans":1,"exp":"整数部分 5 不够 7 除，先商 0 点上小数点，再算 56 个十分之一除以 7 得 8 个十分之一，即 0.8。"},{"lvl":"进阶","q":"计算 6.12 ÷ 6，最容易漏掉中间的 0，正确结果是？","opts":["1.2","1.02","0.12","10.2"],"ans":1,"exp":"6÷6=1，十分位 1 不够 6 除，必须在十分位商 0 占位！再落 2 得 12÷6=2，结果是 1.02。"},{"lvl":"易错","q":"一根 15 米长的彩带平均分成 4 段，每段长多少米？","opts":["3.7 米","3.75 米","3.25 米","3.5 米"],"ans":1,"exp":"15 ÷ 4 = 3 余 3，点小数点添 0 变 30÷4=7 余 2，再添 0 变 20÷4=5，所以每段 3.75 米。"}],"teachPrompts":["算 6.12 ÷ 6 时，为什么很多同学会错写成 1.2？怎么提醒自己不漏 0？","整数 15 除以 4 有余数 3 时，为什么可以在后面添 0 继续除？"],"teachKey":"① 十分位 1 不够除必须商 0 占位，且估算 6÷6=1，1.2×6=7.2 明显不对；② 小数末尾添 0 大小不变，把 3 化成 30 个十分之一继续分。"},{"id":"m3-2","title":"一个数除以小数（移动小数点）","tag":"看除数，同时右移，不够补0","lab":"div_shift","rule":"利用「商不变性质」：先看除数有几位小数，把除数的小数点向右移变成整数；被除数的小数点也要向右移**相同的位数**，位数不够就在末尾补 0！","questions":[{"lvl":"基础","q":"计算 7.65 ÷ 0.85 时，把除数变成 85，被除数应该变成？","opts":["76.5","765","7650","7.65"],"ans":1,"exp":"除数 0.85 小数点向右移 2 位变 85，被除数 7.65 也要右移 2 位变 765，765÷85 = 9。"},{"lvl":"进阶","q":"计算 12.6 ÷ 0.28，转化成除数是整数的除法算式是？","opts":["126 ÷ 28","1260 ÷ 28","12.6 ÷ 28","1260 ÷ 280"],"ans":1,"exp":"除数 0.28 右移 2 位变 28，被除数 12.6 只有 1 位小数，右移 2 位必须在末尾补 1 个 0 变成 1260，1260÷28 = 45。"},{"lvl":"易错","q":"下列算式中，与 3.6 ÷ 0.12 的商相等的是哪一个？","opts":["36 ÷ 12","360 ÷ 12","3.6 ÷ 12","0.36 ÷ 12"],"ans":1,"exp":"除数和被除数同时扩大 100 倍：3.6×100 = 360，0.12×100 = 12，商都是 30。"}],"teachPrompts":["移动小数点时，是「看被除数」还是「看除数」决定移几位？","12.6 ÷ 0.28 转化时，为什么 12.6 要变成 1260 而不是 126？"],"teachKey":"① 永远以除数为准，先把除数变成整数；② 商不变性质要求除数和被除数同时扩大相同倍数（右移相同位数），不够就补 0。"},{"id":"m3-3","title":"商与被除数的大小规律及生活应用","tag":"除以小于1反而变大！","lab":"div_scale","rule":"和乘法刚好相反！一个非零数：除以一个大于 1 的数，商比原数小；除以一个小于 1 的数，商反而比原数大！另外实际问题要看清「进一法」（装油/租船）还是「去尾法」（包装/做衣）。","questions":[{"lvl":"基础","q":"不计算，比较大小：6.4 ÷ 0.8 ○ 6.4，圆圈里应填？","opts":[">","<","=","无法判断"],"ans":0,"exp":"除数 0.8 < 1，除以一个比 1 小的数，商反而比被除数大（6.4÷0.8=8 > 6.4）。"},{"lvl":"进阶","q":"妈妈要把 2.5 千克香油分装在最多装 0.4 千克的玻璃瓶里，至少需要准备几个瓶子？","opts":["6 个","7 个","6.25 个","5 个"],"ans":1,"exp":"2.5 ÷ 0.4 = 6.25，装满 6 瓶还剩 0.1 千克不能浪费，必须用「进一法」多备 1 个瓶子，共 7 个！"},{"lvl":"易错","q":"王阿姨用一根 25 米长的红丝带包装礼盒，每个礼盒要用 1.5 米，这根丝带最多能包装几个礼盒？","opts":["17 个","16 个","16.6 个","15 个"],"ans":1,"exp":"25 ÷ 1.5 = 16 余 1 米，剩下的 1 米不够包 1 个完整礼盒，必须用「去尾法」舍去，最多包 16 个！"}],"teachPrompts":["为什么除法里「除以小于 1 的数，商反而变大」？能举个分东西的例子吗？","什么时候用「进一法」，什么时候用「去尾法」？"],"teachKey":"① 如 6 块糖每人分 0.5 块，能分给 12 人，份数变多了；② 装东西/坐车不能落下要用进一法，做衣服/包礼盒不够完整一件要用去尾法。"}]},{"unit":4,"unitTitle":"第四单元 · 图形的运动","unitIcon":"🔄","unitSub":"轴对称 · 平移数格 · 旋转三要素","topics":[{"id":"m4-1","title":"轴对称图形与对称轴","tag":"对折重合 · 对应点到对称轴等距","lab":"symmetry","rule":"把图形沿一条直线对折，两边完全重合就是轴对称图形。最核心性质：每一组对应点到对称轴的距离都相等，且对应点连线垂直于对称轴！","questions":[{"lvl":"基础","q":"下列平面图形中，对称轴条数最多的是哪一个？","opts":["长方形","等边三角形","正方形","圆"],"ans":3,"exp":"长方形 2 条、等边三角形 3 条、正方形 4 条，而圆有无数条对称轴！"},{"lvl":"进阶","q":"在方格纸上画轴对称图形的另一半，点 A 在对称轴左边 3 格处，它的对应点 A' 应该画在哪里？","opts":["对称轴右边 2 格","对称轴右边 3 格","对称轴右边 6 格","对称轴左边 3 格"],"ans":1,"exp":"对应点分别在对称轴两侧，且到对称轴的距离相等，所以画在对称轴右边 3 格处。"},{"lvl":"易错","q":"普通的平行四边形（非长方形、非菱形）是轴对称图形吗？","opts":["是，有 2 条对称轴","是，有 1 条对称轴","不是轴对称图形","有 4 条对称轴"],"ans":2,"exp":"高频大坑！普通平行四边形怎么对折两边都不能完全重合，它不是轴对称图形！"}],"teachPrompts":["补画轴对称图形另一半的「三步秘诀」是什么？（找关键点→数格找对称点→连线）","为什么普通平行四边形不是轴对称图形？拿张纸一折就明白了。"],"teachKey":"① 找顶点、数到对称轴格数、在另一侧等距描点再顺次连线；② 平行四边形沿对角线折两边角错开了，不重合。"},{"id":"m4-2","title":"图形的平移（方向与格数）","tag":"数对应点，不数中间空隙！","lab":"translate","rule":"平移只改变图形的「位置」，不改变形状、大小和方向。数平移了几格，一定要盯住一个**关键顶点**，数它从原位置到新位置走了几格，千万不要数两个图形中间的空隙！","questions":[{"lvl":"基础","q":"一个长方形向右平移 5 格后，它的形状和大小会发生变化吗？","opts":["形状变大","方向翻转","形状和大小完全不变","面积变小"],"ans":2,"exp":"平移就像在桌面推书本，只改变位置，形状、大小和方向都不变。"},{"lvl":"进阶","q":"一个宽为 3 格的小船向右平移后，新船和旧船中间隔着 2 格空隙。小船实际向右平移了几格？","opts":["2 格","3 格","5 格","6 格"],"ans":2,"exp":"盯住船头顶点：走过自身 3 格宽 + 中间 2 格空隙 = 5 格！数成 2 格是全班一半人都会掉的坑！"},{"lvl":"易错","q":"把不规则图形中凸出的半圆「平移」补进凹进去的半圆缺口，变成一个长 6cm、宽 4cm 的长方形，原不规则图形的面积是？","opts":["20 cm²","24 cm²","12 cm²","无法计算"],"ans":1,"exp":"平移不改变面积，把不规则图形通过平移转化成规则长方形，面积 = 6×4 = 24 cm²！"}],"teachPrompts":["为什么数平移格数时，不能数两个图形中间空了几个格？","怎么利用「平移」把弯弯曲曲的不规则图形变成好算的长方形？"],"teachKey":"① 要找同一个对应点（如左上角点），数这个点移动的步数；② 平移不改变面积，割下凸出部分平移补入凹处即可转化。"},{"id":"m4-3","title":"图形的旋转三要素","tag":"绕哪点 · 顺/逆时针 · 转多少度","lab":"rotate","rule":"描述一次旋转必须说清三要素：① 旋转中心（哪个点不动）；② 旋转方向（顺时针/逆时针）；③ 旋转角度（如 90°）。旋转后图形大小形状不变，位置和方向变了。","questions":[{"lvl":"基础","q":"钟表上的分针从数字「12」走到数字「3」，是怎样旋转的？","opts":["逆时针旋转 90°","顺时针旋转 90°","顺时针旋转 30°","顺时针旋转 180°"],"ans":1,"exp":"钟面一圈 360° 共 12 大格，每大格 30°；从 12 到 3 走了 3 大格，是顺时针旋转 90°。"},{"lvl":"进阶","q":"钟面上的指针从「6」绕中心点顺时针旋转 90°，会指向哪个数字？","opts":["3","8","9","12"],"ans":2,"exp":"90° 是 3 大格，从 6 顺时针数 3 大格（6→7→8→9），正好指向 9。"},{"lvl":"易错","q":"把一面小旗绕旗杆底端 O 点逆时针旋转 90°，下列说法正确的是？","opts":["O 点的位置会跟着移动","小旗变大了","旋转后旗杆与原来旗杆互相垂直","旗面方向保持向上不变"],"ans":2,"exp":"旋转中心 O 点固定不动，旋转 90° 后对应边（旗杆）与原边夹角是 90°，互相垂直！"}],"teachPrompts":["描述一次旋转要说清哪三个要素？缺一个会怎么样？","为什么钟面上每走 1 大格就是 30°？那走 90° 是几大格？"],"teachKey":"① 旋转中心、旋转方向、旋转角度缺一不可；② 360°÷12=30°/大格，90°÷30°=3大格。"}]},{"unit":5,"unitTitle":"第五单元 · 用字母表示数和数量关系","unitIcon":"🔤","unitSub":"乘号简写 · a²与2a · 代入求值与等式感知","topics":[{"id":"m5-1","title":"用字母表示数、简写与代入求值","tag":"数字放前 · 分清 a² 和 2a！","lab":"algebra_sub","rule":"字母可以表示未知的数或变化的数。简写规则：① 字母和数字相乘，乘号省略且数字写前面（如 4a）；② 1×a 直接写 a；③ a×a 写作 a²（读作 a 的平方），千万别和 2a（两个 a 相加）混了！","questions":[{"lvl":"基础","q":"每支钢笔 a 元，买 4 支钢笔应付多少元？规范写法是？","opts":["a4 元","4a 元","4+a 元","a⁴ 元"],"ans":1,"exp":"数字与字母相乘，省略乘号后数字必须写在字母前面，写作 4a。"},{"lvl":"进阶","q":"当 a = 5 时，a² 和 2a 的值分别是多少？","opts":["10 和 10","25 和 10","10 和 25","25 和 7"],"ans":1,"exp":"a² = a × a = 5 × 5 = 25；2a = 2 × a = 2 × 5 = 10，两者相差很大！"},{"lvl":"易错","q":"爸爸今年 m 岁，女儿今年 (m - 27) 岁。再过 5 年，父女俩的年龄相差几岁？","opts":["27 岁","32 岁","22 岁","(m - 22) 岁"],"ans":0,"exp":"大坑题！每过一年爸爸和女儿都同时长 1 岁，年龄差永远不变，还是 27 岁！"}],"teachPrompts":["当 a=3 时，a² 和 2a 各是多少？只有在 a 等于几时它们才碰巧相等？","为什么过了 5 年，父女年龄差还是 27 岁而不是 32 岁？"],"teachKey":"① a=3 时 a²=9、2a=6；只有 a=0 或 a=2 时才碰巧相等；② 两人同时长 5 岁，差值抵消永远不变。"},{"id":"m5-2","title":"用字母表示数量关系与等式性质感知","tag":"列式表达 · 天平平衡感知","lab":"balance_eq","rule":"用含有字母的式子既能表示一个「量」，也能表示两个量之间的「关系」（如总价 = 单价×数量）。天平两边同时加上或减去相同的质量，天平依然保持平衡！","questions":[{"lvl":"基础","q":"一本书共 120 页，小红每天看 x 页，看了 6 天，还剩多少页没看？","opts":["120 + 6x","120 - 6x","6x - 120","120 ÷ 6x"],"ans":1,"exp":"6 天一共看了 6x 页，剩下的页数 = 总页数 - 已看页数 = 120 - 6x。"},{"lvl":"进阶","q":"一个长方形的长是 a 厘米，宽是 b 厘米，它的周长公式 C 用字母表示是？","opts":["C = ab","C = a + b","C = 2(a + b)","C = 2a + b"],"ans":2,"exp":"长方形有两条长和两条宽，周长 C = 2(a + b)；ab 是面积公式，千万别混！"},{"lvl":"易错","q":"天平左边放 1 个苹果和 50g 砝码，右边放 200g 砝码正好平衡。如果两边同时拿走 50g 砝码，天平会怎样？","opts":["向左倾斜","向右倾斜","依然保持平衡，说明苹果重 150g","无法判断"],"ans":2,"exp":"等式性质感知：等式两边同时减去同一个数，左右两边仍然相等，立刻看出苹果 = 200 - 50 = 150g。"}],"teachPrompts":["120 - 6x 里的 x 可以等于 30 吗？为什么？（结合生活实际想想）","天平两边同时加、减同样的砝码为什么还平衡？"],"teachKey":"① 6×30=180 超过总页数 120，所以字母取值要符合实际（这里 x 最大 20）；② 两边增减相同重量，原本相等的两边依然相等。"}]},{"unit":6,"unitTitle":"第六单元 · 多边形的面积与密铺","unitIcon":"📐","unitSub":"平行四边形 · 三角形 · 梯形 · 组合图形与密铺","topics":[{"id":"m6-1","title":"平行四边形的面积（割补转化）","tag":"S = a × h（必须找对应的底和高！）","lab":"area_para","rule":"沿着高剪开平行四边形，把左边三角形平移到右边，就拼成一个等面积的长方形！长 = 底 (a)，宽 = 高 (h)，所以面积 S = a × h。**注意：底和高必须互相垂直对应！**","questions":[{"lvl":"基础","q":"一个平行四边形的底是 8 厘米，这条底对应的高是 5 厘米，它的面积是多少？","opts":["13 平方厘米","20 平方厘米","40 平方厘米","26 平方厘米"],"ans":2,"exp":"S = a × h = 8 × 5 = 40（平方厘米）。"},{"lvl":"进阶","q":"把一个长方形木框拉成一个平行四边形，它的周长和面积分别怎么变？","opts":["周长不变，面积不变","周长不变，面积变小","周长变小，面积不变","周长变大，面积变小"],"ans":1,"exp":"超级高频易错题！四条木条长度没变，所以周长不变；拉斜后高变矮了，底×高变小，所以面积变小！"},{"lvl":"易错","q":"一个平行四边形相邻两条边分别是 10 cm 和 6 cm，其中 10 cm 那条边上的高是 4 cm，它的面积是？","opts":["60 平方厘米","40 平方厘米","24 平方厘米","32 平方厘米"],"ans":1,"exp":"底和高必须「对应」！高 4 cm 是 10 cm 这条底上的高，所以 S = 10 × 4 = 40 cm²，不能用 6×4 或 10×6！"}],"teachPrompts":["请边划拉上面的「割补滑块」，边给爸妈讲一遍平行四边形怎么变成长方形的！","把长方形木框拉斜变成平行四边形，为什么「周长不变、面积变小」？"],"teachKey":"① 沿高剪开平移拼成长方形，长=底、宽=高，故 S=ah；② 四边长度不变故周长不变，但高比原来的宽变矮了，故面积变小。"},{"id":"m6-2","title":"三角形的面积（双拼转化）","tag":"S = a × h ÷ 2（千万别忘 ÷ 2！）","lab":"area_tri","rule":"两个**完全一样**的三角形可以拼成一个平行四边形。三角形的面积正好是拼成平行四边形面积的一半，所以 S = a × h ÷ 2！反求底或高时，一定要先把面积 × 2！","questions":[{"lvl":"基础","q":"一块三角形红领巾的底是 100 厘米，高是 32 厘米，它的面积是多少平方厘米？","opts":["3200","1600","132","6400"],"ans":1,"exp":"S = a × h ÷ 2 = 100 × 32 ÷ 2 = 1600（平方厘米），千万别忘记除以 2！"},{"lvl":"进阶","q":"一个三角形的面积是 24 平方厘米，底是 8 厘米，它的高是多少厘米？","opts":["3 厘米","6 厘米","4 厘米","12 厘米"],"ans":1,"exp":"反求高要先「面积 × 2」还原成平行四边形：h = 24 × 2 ÷ 8 = 6（厘米）！直接 24÷8=3 就掉坑了！"},{"lvl":"易错","q":"一个三角形和一个平行四边形等底等高。如果平行四边形面积是 36 cm²，三角形面积是？","opts":["72 cm²","36 cm²","18 cm²","9 cm²"],"ans":2,"exp":"等底等高的三角形面积正好是平行四边形面积的一半：36 ÷ 2 = 18 cm²。"}],"teachPrompts":["三角形面积公式里为什么要「÷ 2」？已知面积和底反求高，为什么要先「× 2」？","两个「面积相等」的三角形，一定能拼成一个平行四边形吗？"],"teachKey":"① 两个完全一样的三角形拼成一个平行四边形，单个占一半所以 ÷2，反求要 ×2；② 面积相等但形状不同拼不成，必须“完全一样”。"},{"id":"m6-3","title":"梯形的面积（双拼转化）","tag":"S = (a + b) × h ÷ 2","lab":"area_trap","rule":"两个完全一样的梯形倒扣一拼，就变成一个大平行四边形：新底 = 上底 + 下底 (a+b)，高不变 (h)，所以单个梯形面积 S = (a + b) × h ÷ 2！","questions":[{"lvl":"基础","q":"一个梯形的上底是 4 cm，下底是 6 cm，高是 5 cm，它的面积是多少？","opts":["50 cm²","25 cm²","20 cm²","30 cm²"],"ans":1,"exp":"S = (4 + 6) × 5 ÷ 2 = 10 × 5 ÷ 2 = 25（cm²）。"},{"lvl":"进阶","q":"一堆圆木摆成梯形，最顶层 3 根，最底层 7 根，一共摆了 5 层，这堆圆木共有多少根？","opts":["20 根","25 根","30 根","50 根"],"ans":1,"exp":"梯形面积巧算堆木头：(顶层 + 底层) × 层数 ÷ 2 = (3 + 7) × 5 ÷ 2 = 25（根）！"},{"lvl":"易错","q":"靠墙用 20 米篱笆围成一个直角梯形菜地（墙作斜边不算篱笆，高是 6 米），菜地面积是多少？","opts":["42 平方米","60 平方米","84 平方米","120 平方米"],"ans":0,"exp":"总篱笆 20 米去掉高 6 米，剩下的 20 - 6 = 14 米正好就是「上底 + 下底」！面积 = 14 × 6 ÷ 2 = 42 平方米。"}],"teachPrompts":["为什么两个一样的梯形拼成的平行四边形，底是「上底 + 下底」？","靠墙围菜地不知道上底、下底各是多少，为什么依然能算出梯形面积？"],"teachKey":"① 倒扣相拼时，一个的上底紧挨另一个的下底，拼成一条整底 a+b；② 只要整体知道「上底+下底」的和，就能直接套公式！"},{"id":"m6-4","title":"组合图形面积与《有趣的密铺》","tag":"分割法 · 添补法 · 2026新版密铺","lab":"tessellate","rule":"算组合图形面积有两招：「分割法」（拆成几个基本图形相加）和「添补法」（补成大图形再减去空白）。2026 新版《有趣的密铺》核心：图形既不留空隙也不重叠地铺满平面，关键看拼接点周围角的和能不能刚好凑成 360°！","questions":[{"lvl":"基础","q":"一面墙由下面一个长 6m、宽 4m 的长方形，加上面一个底 6m、高 2m 的三角形组成，总面积是？","opts":["24 平方米","30 平方米","36 平方米","18 平方米"],"ans":1,"exp":"分割法：长方形 6×4=24，三角形 6×2÷2=6，相加得 24+6=30（平方米）。"},{"lvl":"进阶","q":"下列单一正多边形中，**不能**单独完成平面密铺的是哪一个？","opts":["正三角形","正方形","正五边形","正六边形"],"ans":2,"exp":"正三角形内角 60°(6个=360°)、正方形 90°(4个=360°)、正六边形 120°(3个=360°)都能密铺；正五边形内角 108°，360° 不能被 108° 整除，会留缝！"},{"lvl":"易错","q":"一个边长 10 cm 的正方形，在右上角剪去一个长 4 cm、宽 3 cm 的小长方形，剩下部分的面积是？","opts":["100 cm²","88 cm²","76 cm²","93 cm²"],"ans":1,"exp":"添补法（大减小）：大正方形 10×10=100，减去缺口 4×3=12，剩 100 - 12 = 88 cm²。"}],"teachPrompts":["什么时候用「分割法」方便，什么时候用「添补法」更省事？","用上面密铺实验室试完后，给爸妈讲讲为什么正六边形能密铺、正五边形铺不满？"],"teachKey":"① 外凸明显用分割相加，大图形缺一角用添补相减；② 拼接点必须刚好凑满 360°，正五边形每个角 108°，3 个 324° 留缝、4 个 432° 重叠。"}]},{"unit":7,"unitTitle":"第七单元 · 可能性","unitIcon":"🎲","unitSub":"确定与不确定 · 可能性大小与游戏公平","topics":[{"id":"m7-1","title":"一定、可能与不可能","tag":"判断确定事件与随机事件","lab":"prob_bag","rule":"一定会发生的事用「一定」，绝对不会发生的事用「不可能」（这两个叫确定事件）；可能发生也可能不发生的事用「可能」（不确定事件）。","questions":[{"lvl":"基础","q":"盒子里装的全都是红球，任意摸出 1 个球，结果是红球，应该用哪个词描述？","opts":["一定","可能","不可能","不一定"],"ans":0,"exp":"盒子里只有红球，没有其他颜色，所以「一定」摸出红球。"},{"lvl":"进阶","q":"太阳从西边升起、明天会下雨、三天后一定是晴天，这三件事里属于「不可能」的是？","opts":["明天会下雨","太阳从西边升起","三天后一定是晴天","都是不可能"],"ans":1,"exp":"太阳东升西落是自然规律，从西边升起「不可能」；下雨和晴天属于「可能」。"},{"lvl":"易错","q":"袋子里有 9 个红球和 1 个白球，任意摸 1 个球，下列说法正确的是？","opts":["一定摸到红球","不可能摸到白球","可能摸到白球，只是可能性较小","红球和白球摸到的可能性一样大"],"ans":2,"exp":"只要袋子里还有 1 个白球，就不是「不可能」，而是「可能摸到白球，只是可能性小」！"}],"teachPrompts":["99 个红球配 1 个白球，能说「一定」摸到红球吗？为什么？","生活中举出「一定」「可能」「不可能」各一个例子考考爸妈！"],"teachKey":"① 只要存在哪怕 1 个其他颜色，就不能说“一定”，只能说“可能性很大”；② 如“人会长大（一定）、明天刮风（可能）、石头开花（不可能）”。"},{"id":"m7-2","title":"可能性的大小与游戏公平性","tag":"数量/面积越大，可能性越大","lab":"prob_wheel","rule":"在总数量相同条件下，哪种颜色的球越多（或转盘面积越大），摸到/转到的可能性就越大！游戏要「公平」，必须让双方获胜的可能性相等。","questions":[{"lvl":"基础","q":"一个转盘平均分成 8 份，5 份涂红色、2 份涂黄色、1 份涂蓝色。转动转盘，指针停在哪个区域可能性最大？","opts":["红色区域","黄色区域","蓝色区域","三种一样大"],"ans":0,"exp":"红色占 5 份面积最大，所以指针停在红色区域的可能性最大。"},{"lvl":"进阶","q":"用一颗写着 1～6 的均匀骰子决定谁先开球，下面哪种规则对甲、乙两人最公平？","opts":["点数大于 4 甲赢，其余乙赢","单数甲赢，双数乙赢","点数是 6 甲赢，其余乙赢","点数小于 3 甲赢，其余乙赢"],"ans":1,"exp":"1～6 中单数（1,3,5）有 3 个，双数（2,4,6）也有 3 个，双方可能性相等，最公平！"},{"lvl":"易错","q":"小明连掷 5 次硬币都是正面朝上，那他第 6 次掷硬币的结果是？","opts":["一定是反面","反面可能性比正面大得多","正反面朝上的可能性依然一样大","一定是正面"],"ans":2,"exp":"经典概率误区！硬币没有记忆，每一次掷都是独立事件，第 6 次正反面朝上的可能性依然相等！"}],"teachPrompts":["连掷 5 次硬币都是正面，为什么第 6 次不是「更该出反面」了？","怎样设计一个「公平」的抽签或转盘游戏？"],"teachKey":"① 每次掷硬币互不影响，正反面概率永远各占一半；② 让参与各方获胜对应的份数（或数量）完全相同即公平。"}]}];</script>
+  <script>window.__MATH_LABS__ = (function () {
+  'use strict';
+
+  function el(html) {
+    const d = document.createElement('div');
+    d.innerHTML = html.trim();
+    return d.firstChild;
+  }
+
+  return {
+    // 1.1 Cube 3-views interactive builder
+    cube_views(box) {
+      const heights = [
+        [2, 1, 1], // back row
+        [1, 0, 1]  // front row
+      ];
+      function draw() {
+        const front = [0, 1, 2].map(c => Math.max(heights[0][c], heights[1][c]));
+        const left = [0, 1].map(r => Math.max(...heights[r]));
+        const top = heights.map(row => row.map(v => v > 0 ? 1 : 0));
+
+        const miniGrid = (rows, cols, fn) => {
+          let s = `<div style="display:grid;grid-template-columns:repeat(${cols},22px);gap:3px;justify-content:center;">`;
+          for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+            const on = fn(r, c);
+            s += `<div style="width:22px;height:22px;border-radius:4px;background:${on ? '#2563eb' : '#e2e8f0'};"></div>`;
+          }
+          return s + '</div>';
+        };
+
+        box.innerHTML = `
+          <div class="lab-note">👇 点下面 2×3 底座格子可增减方块层数（0~3层），实时看右边三视图变化！</div>
+          <div class="lab-split">
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;text-align:center;">点击底座叠方块（后排在上、前排在下）</div>
+              <div style="display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;">
+                ${heights.map((row, r) => row.map((h, c) => `
+                  <button type="button" class="lab-cell" data-r="${r}" data-c="${c}" style="height:56px;border-radius:12px;border:2px solid ${h ? '#3b82f6' : '#cbd5e1'};background:${h ? '#dbeafe' : '#f8fafc'};font-weight:900;font-size:16px;color:#1e3a8a;">
+                    ${h} 层
+                  </button>`).join('')).join('')}
+              </div>
+              <div style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px;">共 <strong>${heights.flat().reduce((a, b) => a + b, 0)}</strong> 块小正方体</div>
+            </div>
+            <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:flex-end;">
+              <div style="text-align:center;"><div class="lab-mini-lbl">前面看</div>${miniGrid(3, 3, (r, c) => front[c] >= 3 - r)}</div>
+              <div style="text-align:center;"><div class="lab-mini-lbl">上面看</div>${miniGrid(2, 3, (r, c) => top[r][c] === 1)}</div>
+              <div style="text-align:center;"><div class="lab-mini-lbl">左面看</div>${miniGrid(3, 2, (r, c) => left[c] >= 3 - r)}</div>
+            </div>
+          </div>`;
+        box.querySelectorAll('.lab-cell').forEach(b => {
+          b.onclick = () => {
+            const r = +b.dataset.r, c = +b.dataset.c;
+            heights[r][c] = (heights[r][c] + 1) % 4;
+            draw();
+          };
+        });
+      }
+      draw();
+    },
+
+    // 1.2 Min/Max cube count
+    cube_count(box) {
+      let mode = 'min';
+      function draw() {
+        const grid = mode === 'min' ? [[2, 1], [1, 2]] : [[2, 2], [2, 2]];
+        const sum = grid.flat().reduce((a, b) => a + b, 0);
+        box.innerHTML = `
+          <div class="lab-note">前面和左面都是「2×2全满」，点按钮对比<strong>最少 6 块</strong>与<strong>最多 8 块</strong>！</div>
+          <div style="display:flex;justify-content:center;gap:10px;margin-bottom:12px;">
+            <button type="button" class="lab-tab ${mode === 'min' ? 'on' : ''}" id="lcMin">最少（对角支撑：6 块）</button>
+            <button type="button" class="lab-tab ${mode === 'max' ? 'on' : ''}" id="lcMax">最多（全部叠满：8 块）</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,82px);gap:10px;justify-content:center;">
+            ${grid.flat().map(v => `
+              <div style="height:62px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;border:2px solid ${v === 2 ? '#2563eb' : '#94a3b8'};background:${v === 2 ? '#bfdbfe' : '#f1f5f9'};color:#1e3a8a;">
+                ${v} 层
+              </div>`).join('')}
+          </div>
+          <div style="text-align:center;margin-top:10px;font-size:14px;font-weight:700;color:#0f766e;">
+            当前总数：${sum} 块 —— 无论前面还是左面看，每列/每排最高都是 2 层！
+          </div>`;
+        box.querySelector('#lcMin').onclick = () => { mode = 'min'; draw(); };
+        box.querySelector('#lcMax').onclick = () => { mode = 'max'; draw(); };
+      }
+      draw();
+    },
+
+    // 2.1 Decimal multiplication place-value slider
+    dec_mul(box) {
+      let d1 = 1, d2 = 1;
+      function fmt(intVal, dec) { return dec === 0 ? String(intVal) : (intVal / Math.pow(10, dec)).toFixed(dec); }
+      function draw() {
+        const total = d1 + d2;
+        const a = fmt(16, d1), b = fmt(5, d2);
+        const raw = '80'.padStart(total + 1, '0');
+        const dotted = total === 0 ? '80' : raw.slice(0, raw.length - total) + '.' + raw.slice(raw.length - total);
+        const clean = total === 0 ? '80' : dotted.replace(/0+$/, '').replace(/\.$/, '');
+        box.innerHTML = `
+          <div class="lab-note">拨动两个因数的小数位数，观察 <strong>16 × 5 = 80</strong> 怎么点小数点、补 0、再去末尾 0！</div>
+          <div class="lab-sliders">
+            <label>因数一：<strong>${a}</strong>（${d1}位小数）<input type="range" min="0" max="2" value="${d1}" id="dm1"/></label>
+            <label>因数二：<strong>${b}</strong>（${d2}位小数）<input type="range" min="0" max="2" value="${d2}" id="dm2"/></label>
+          </div>
+          <div class="lab-eq-card">
+            <div style="font-size:22px;font-weight:900;color:#1e3a8a;">${a} × ${b} = <span style="color:#e11d48;">${clean}</span></div>
+            <div style="font-size:13.5px;color:var(--muted);margin-top:6px;">
+              ① 整数积：<strong>80</strong> &nbsp;→&nbsp; ② 共 <strong>${total}</strong> 位小数，先点点：<strong>${dotted}</strong> &nbsp;→&nbsp; ③ 去末尾 0 得：<strong>${clean}</strong>
+            </div>
+          </div>`;
+        box.querySelector('#dm1').oninput = e => { d1 = +e.target.value; draw(); };
+        box.querySelector('#dm2').oninput = e => { d2 = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 2.2 Product scaling bar
+    mul_scale(box) {
+      let k = 0.8;
+      function draw() {
+        const prod = +(4 * k).toFixed(2);
+        const cmp = k < 1 ? '比 4 小（变小了）' : k > 1 ? '比 4 大（变大了）' : '等于 4（不变）';
+        const col = k < 1 ? '#ea580c' : k > 1 ? '#16a34a' : '#2563eb';
+        box.innerHTML = `
+          <div class="lab-note">拖动乘数滑块，感受「乘小于1变小、乘大于1变大」：</div>
+          <div class="lab-sliders">
+            <label>乘数 k = <strong>${k.toFixed(1)}</strong><input type="range" min="2" max="20" value="${Math.round(k * 10)}" id="msK"/></label>
+          </div>
+          <div class="lab-eq-card">
+            <div style="font-size:21px;font-weight:900;">4 × <span style="color:${col};">${k.toFixed(1)}</span> = <span style="color:${col};">${prod}</span> （${cmp}）</div>
+            <div style="margin-top:10px;text-align:left;font-size:13px;">
+              原数 4：<div class="bar-bg"><div class="bar-fg" style="width:50%;background:#94a3b8;"></div></div>
+              积 ${prod}：<div class="bar-bg"><div class="bar-fg" style="width:${Math.min(100, prod / 8 * 100)}%;background:${col};"></div></div>
+            </div>
+          </div>`;
+        box.querySelector('#msK').oninput = e => { k = (+e.target.value) / 10; draw(); };
+      }
+      draw();
+    },
+
+    // 2.3 Clever decimal multiplication laws
+    mul_tricks(box) {
+      const cases = [
+        { name: '凑整交换律', eq: '0.25 × 3.7 × 4', steps: ['找黄金搭档：0.25 和 4 凑成 1', '= (0.25 × 4) × 3.7', '= 1 × 3.7 = 3.7'] },
+        { name: '乘法分配律', eq: '1.25 × 8.8', steps: ['把 8.8 拆成 (8 + 0.8)', '= 1.25 × 8 + 1.25 × 0.8', '= 10 + 1 = 11'] },
+        { name: '变出公因数', eq: '3.6 × 9.9 + 0.36', steps: ['把 0.36 改写成 3.6 × 0.1', '= 3.6 × (9.9 + 0.1)', '= 3.6 × 10 = 36'] }
+      ];
+      let idx = 0;
+      function draw() {
+        const c = cases[idx];
+        box.innerHTML = `
+          <div class="lab-note">点切换三大期末必考巧算招式，看清每一步怎么凑整：</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            ${cases.map((x, i) => `<button type="button" class="lab-tab ${i === idx ? 'on' : ''}" data-i="${i}">${x.name}</button>`).join('')}
+          </div>
+          <div class="lab-eq-card" style="text-align:left;">
+            <div style="font-size:20px;font-weight:900;color:#1e3a8a;margin-bottom:8px;">原式：${c.eq}</div>
+            ${c.steps.map((s, i) => `<div style="padding:5px 0;font-size:15px;font-weight:700;color:${i === 2 ? '#16a34a' : '#334155'};">第 ${i + 1} 步：${s}</div>`).join('')}
+          </div>`;
+        box.querySelectorAll('.lab-tab').forEach(b => b.onclick = () => { idx = +b.dataset.i; draw(); });
+      }
+      draw();
+    },
+
+    // 3.1 Divide by integer stepper
+    div_int(box) {
+      let step = 1;
+      const steps = [
+        { title: '① 整数部分 6 ÷ 6 = 1', q: '1', note: '先商 1，马上点上小数点，与被除数 6.12 的小数点对齐！' },
+        { title: '② 十分位 1 不够 6 除 → 商 0 占位！', q: '1.0', note: '最易漏掉的一步！1 < 6，十分位必须写 0 占位，不能直接跳过去！' },
+        { title: '③ 落 2 合成 12 ÷ 6 = 2', q: '1.02', note: '12 ÷ 6 = 2，最终商是 1.02！验算：1.02 × 6 = 6.12，稳！' }
+      ];
+      function draw() {
+        const cur = steps[step - 1];
+        box.innerHTML = `
+          <div class="lab-note">点按步骤，看清 <strong>6.12 ÷ 6</strong> 为什么中间一定要写 0 占位：</div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-bottom:12px;">
+            ${[1, 2, 3].map(n => `<button type="button" class="lab-tab ${step === n ? 'on' : ''}" data-s="${n}">第 ${n} 步</button>`).join('')}
+          </div>
+          <div class="lab-eq-card">
+            <div style="font-size:15px;font-weight:800;color:#2563eb;">${cur.title}</div>
+            <div style="font-size:30px;font-weight:900;letter-spacing:3px;margin:8px 0;">6.12 ÷ 6 = <span style="color:#e11d48;">${cur.q}</span></div>
+            <div style="font-size:14px;color:var(--muted);">${cur.note}</div>
+          </div>`;
+        box.querySelectorAll('.lab-tab').forEach(b => b.onclick = () => { step = +b.dataset.s; draw(); });
+      }
+      draw();
+    },
+
+    // 3.2 Shift decimal point in division
+    div_shift(box) {
+      let sh = 0;
+      const views = [
+        { a: '12.6', b: '0.28', tip: '除数 0.28 有 2 位小数，我们要把它变成整数 28！' },
+        { a: '126', b: '2.8', tip: '同时右移 1 位：除数还是小数 2.8，还要再右移 1 位！' },
+        { a: '1260', b: '28', tip: '同时右移 2 位：被除数不够位，末尾补 0 变 1260！1260 ÷ 28 = 45！' }
+      ];
+      function draw() {
+        const v = views[sh];
+        box.innerHTML = `
+          <div class="lab-note">拖动「右移滑块」，把除数 0.28 变成整数，注意看被除数末尾怎么补 0！</div>
+          <div class="lab-sliders">
+            <label>小数点同时向右移动：<strong>${sh} 位</strong><input type="range" min="0" max="2" value="${sh}" id="dsS"/></label>
+          </div>
+          <div class="lab-eq-card">
+            <div style="font-size:26px;font-weight:900;">
+              <span style="color:#2563eb;">${v.a}</span> ÷ <span style="color:#e11d48;">${v.b}</span> = <span style="color:#16a34a;">45</span>
+            </div>
+            <div style="font-size:14px;color:var(--muted);margin-top:6px;">${v.tip}</div>
+          </div>`;
+        box.querySelector('#dsS').oninput = e => { sh = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 3.3 Quotient scaling + ceiling/floor
+    div_scale(box) {
+      let d = 0.5;
+      function draw() {
+        const q = +(6 / d).toFixed(2);
+        const col = d < 1 ? '#16a34a' : d > 1 ? '#ea580c' : '#2563eb';
+        const txt = d < 1 ? '除数 < 1，商反而变大了！' : d > 1 ? '除数 > 1，商变小了！' : '除数 = 1，商不变！';
+        box.innerHTML = `
+          <div class="lab-note">拖动除数滑块（如 6 块蛋糕每人分 d 块），看看能分给多少人：</div>
+          <div class="lab-sliders">
+            <label>除数 d = <strong>${d.toFixed(1)}</strong><input type="range" min="2" max="20" value="${Math.round(d * 10)}" id="dvD"/></label>
+          </div>
+          <div class="lab-eq-card">
+            <div style="font-size:22px;font-weight:900;">6 ÷ <span style="color:${col};">${d.toFixed(1)}</span> = <span style="color:${col};">${q}</span></div>
+            <div style="font-size:14px;font-weight:700;color:${col};margin-top:4px;">${txt}</div>
+          </div>`;
+        box.querySelector('#dvD').oninput = e => { d = (+e.target.value) / 10; draw(); };
+      }
+      draw();
+    },
+
+    // 4.1 Symmetry mirror point
+    symmetry(box) {
+      let dist = 3;
+      function draw() {
+        const cx = 160, px = cx - dist * 28, mx = cx + dist * 28;
+        box.innerHTML = `
+          <div class="lab-note">拖动左侧点 A 的距离，观察右侧对称点 A' 到对称轴的距离永远相等：</div>
+          <div class="lab-sliders">
+            <label>点 A 到对称轴距离：<strong>${dist} 格</strong><input type="range" min="1" max="4" value="${dist}" id="symD"/></label>
+          </div>
+          <svg viewBox="0 0 320 120" style="width:100%;max-width:360px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            ${[1,2,3,4,5,6,7,8,9,10].map(i => `<line x1="${i*28+20}" y1="10" x2="${i*28+20}" y2="110" stroke="#f1f5f9"/>`).join('')}
+            <line x1="${cx}" y1="8" x2="${cx}" y2="112" stroke="#e11d48" stroke-width="3" stroke-dasharray="6 4"/>
+            <line x1="${px}" y1="60" x2="${mx}" y2="60" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+            <circle cx="${px}" cy="60" r="8" fill="#2563eb"/>
+            <circle cx="${mx}" cy="60" r="8" fill="#16a34a"/>
+            <text x="${px}" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">A (${dist}格)</text>
+            <text x="${mx}" y="44" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">A' (${dist}格)</text>
+            <text x="${cx}" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#e11d48">对称轴</text>
+          </svg>`;
+        box.querySelector('#symD').oninput = e => { dist = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 4.2 Translation grid counter
+    translate(box) {
+      let shift = 5;
+      function draw() {
+        const g = 28;
+        const gap = Math.max(0, shift - 3);
+        box.innerHTML = `
+          <div class="lab-note">拖动小船向右平移，盯住红点 A→A' 走了几格（别数成中间空隙！）：</div>
+          <div class="lab-sliders">
+            <label>向右平移：<strong>${shift} 格</strong>（两船中间空隙：${gap} 格）<input type="range" min="1" max="6" value="${shift}" id="trS"/></label>
+          </div>
+          <svg viewBox="0 0 320 115" style="width:100%;max-width:380px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            ${[0,1,2,3,4,5,6,7,8,9,10].map(i => `<line x1="${20+i*g}" y1="12" x2="${20+i*g}" y2="104" stroke="#e2e8f0"/>`).join('')}
+            <rect x="${20}" y="44" width="${3*g}" height="40" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="${20+shift*g}" y="44" width="${3*g}" height="40" rx="6" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+            <line x1="${20}" y1="30" x2="${20+shift*g}" y2="30" stroke="#e11d48" stroke-width="3"/>
+            <circle cx="${20}" cy="44" r="5" fill="#e11d48"/><circle cx="${20+shift*g}" cy="44" r="5" fill="#e11d48"/>
+            <text x="${20+shift*g/2}" y="22" text-anchor="middle" font-size="13" font-weight="900" fill="#e11d48">A → A' 共平移 ${shift} 格</text>
+          </svg>`;
+        box.querySelector('#trS').oninput = e => { shift = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 4.3 Rotation 3 elements
+    rotate(box) {
+      let deg = 90, dir = 1; // 1 cw, -1 ccw
+      function draw() {
+        const angle = deg * dir;
+        box.innerHTML = `
+          <div class="lab-note">点选旋转方向和角度，看小旗绕固定点 O 怎么转：</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="lab-tab ${dir === 1 ? 'on' : ''}" id="rCw">↻ 顺时针</button>
+            <button type="button" class="lab-tab ${dir === -1 ? 'on' : ''}" id="rCcw">↺ 逆时针</button>
+            ${[0, 90, 180, 270].map(a => `<button type="button" class="lab-tab ${deg === a ? 'on' : ''}" data-a="${a}">${a}°</button>`).join('')}
+          </div>
+          <svg viewBox="0 0 240 150" style="width:100%;max-width:280px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            <line x1="20" y1="75" x2="220" y2="75" stroke="#e2e8f0" stroke-width="1.5"/>
+            <line x1="120" y1="10" x2="120" y2="140" stroke="#e2e8f0" stroke-width="1.5"/>
+            <g opacity="0.28"><line x1="120" y1="75" x2="120" y2="25" stroke="#64748b" stroke-width="4"/><polygon points="120,25 154,37 120,49" fill="#94a3b8"/></g>
+            <g transform="rotate(${angle} 120 75)">
+              <line x1="120" y1="75" x2="120" y2="25" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+              <polygon points="120,25 154,37 120,49" fill="#f97316"/>
+            </g>
+            <circle cx="120" cy="75" r="6" fill="#e11d48"/>
+            <text x="132" y="92" font-size="12" font-weight="800" fill="#e11d48">O（不动）</text>
+          </svg>
+          <div style="font-size:13.5px;font-weight:700;color:#1e3a8a;margin-top:6px;">
+            绕 O 点 <strong>${dir === 1 ? '顺时针' : '逆时针'}</strong> 旋转 <strong>${deg}°</strong>
+          </div>`;
+        box.querySelector('#rCw').onclick = () => { dir = 1; draw(); };
+        box.querySelector('#rCcw').onclick = () => { dir = -1; draw(); };
+        box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { deg = +b.dataset.a; draw(); });
+      }
+      draw();
+    },
+
+    // 5.1 Algebra substitution: a^2 vs 2a
+    algebra_sub(box) {
+      let a = 5;
+      function draw() {
+        box.innerHTML = `
+          <div class="lab-note">拖动字母 <strong>a</strong> 的取值，对比 <strong>a²（a×a）</strong> 和 <strong>2a（2×a）</strong> 的巨大差别！</div>
+          <div class="lab-sliders">
+            <label>a = <strong>${a}</strong><input type="range" min="1" max="9" value="${a}" id="alA"/></label>
+          </div>
+          <div class="lab-split">
+            <div class="lab-eq-card" style="flex:1;">
+              <div style="font-size:14px;color:var(--muted);font-weight:700;">a² = a × a</div>
+              <div style="font-size:28px;font-weight:900;color:#e11d48;">${a} × ${a} = ${a * a}</div>
+            </div>
+            <div class="lab-eq-card" style="flex:1;">
+              <div style="font-size:14px;color:var(--muted);font-weight:700;">2a = 2 × a</div>
+              <div style="font-size:28px;font-weight:900;color:#2563eb;">2 × ${a} = ${2 * a}</div>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#0f766e;margin-top:8px;">
+            ${a === 2 ? '✨ 只有 a=2（或0）时它们碰巧相等！试试把滑块拨到别的数！' : `看！当 a=${a} 时，a² 和 2a 差了 ${Math.abs(a * a - 2 * a)}，绝不能画等号！`}
+          </div>`;
+        box.querySelector('#alA').oninput = e => { a = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 5.2 Balance scale equality perception
+    balance_eq(box) {
+      let extra = 50;
+      function draw() {
+        box.innerHTML = `
+          <div class="lab-note">试试在天平两边同时「加/减」同样重的砝码，观察天平是否始终保持平衡：</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="lab-tab ${extra === 50 ? 'on' : ''}" id="bInit">初始：苹果 + 50g = 200g</button>
+            <button type="button" class="lab-tab ${extra === 0 ? 'on' : ''}" id="bSub">两边同时拿走 50g</button>
+            <button type="button" class="lab-tab ${extra === 80 ? 'on' : ''}" id="bAdd">两边同时再加 30g</button>
+          </div>
+          <div class="lab-eq-card">
+            <div style="display:flex;justify-content:space-around;align-items:center;font-size:18px;font-weight:900;">
+              <span style="padding:8px 14px;background:#dbeafe;border-radius:12px;">🍎 苹果${extra ? ` + ${extra}g` : ''}</span>
+              <span style="font-size:24px;color:#16a34a;">＝ 平衡 ＝</span>
+              <span style="padding:8px 14px;background:#fef3c7;border-radius:12px;">⚖️ ${150 + extra}g</span>
+            </div>
+            <div style="font-size:13.5px;color:#0f766e;margin-top:8px;font-weight:700;">
+              ${extra === 0 ? '🎉 一目了然：1 个苹果 = 150g！两边同时减 50g，依然相等！' : '两边增减相同的质量，天平纹丝不动保持平衡！'}
+            </div>
+          </div>`;
+        box.querySelector('#bInit').onclick = () => { extra = 50; draw(); };
+        box.querySelector('#bSub').onclick = () => { extra = 0; draw(); };
+        box.querySelector('#bAdd').onclick = () => { extra = 80; draw(); };
+      }
+      draw();
+    },
+
+    // 6.1 Parallelogram cut-and-move slider
+    area_para(box) {
+      let t = 0;
+      function draw() {
+        const dx = Math.round(t * 140 / 100);
+        box.innerHTML = `
+          <div class="lab-note">拖动「割补滑块」，把左边三角形剪下来平移到右边，拼成一个长方形！</div>
+          <div class="lab-sliders">
+            <label>割补进度：<strong>${t}%</strong><input type="range" min="0" max="100" value="${t}" id="apT"/></label>
+          </div>
+          <svg viewBox="0 0 320 120" style="width:100%;max-width:360px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            <polygon points="86,25 226,25 186,95 86,95" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+            <polygon points="${46 + dx},95 ${86 + dx},25 ${86 + dx},95" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+            <line x1="86" y1="25" x2="86" y2="95" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="156" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">
+              ${t === 100 ? '拼成了长方形！长 = 底(a)，宽 = 高(h) → S = a × h' : '沿着高剪开左侧三角形…'}
+            </text>
+          </svg>`;
+        box.querySelector('#apT').oninput = e => { t = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 6.2 Triangle double-and-rotate slider
+    area_tri(box) {
+      let deg = 0;
+      function draw() {
+        box.innerHTML = `
+          <div class="lab-note">拖动「双拼旋转滑块」，看两个完全一样的三角形拼成平行四边形，明白为什么要 <strong>÷ 2</strong>！</div>
+          <div class="lab-sliders">
+            <label>旋转拼接：<strong>${deg}°</strong><input type="range" min="0" max="180" step="10" value="${deg}" id="atD"/></label>
+          </div>
+          <svg viewBox="0 0 320 125" style="width:100%;max-width:360px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            <polygon points="70,95 190,95 110,25" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5"/>
+            <g transform="rotate(${deg} 150 60)">
+              <polygon points="70,95 190,95 110,25" fill="#fda4af" fill-opacity="0.72" stroke="#e11d48" stroke-width="2"/>
+            </g>
+            <text x="160" y="115" text-anchor="middle" font-size="13" font-weight="800" fill="#9f1239">
+              ${deg === 180 ? '两个拼成大平行四边形(ah)，单个三角形 = ah ÷ 2！' : '拖动到 180° 拼一拼！'}
+            </text>
+          </svg>`;
+        box.querySelector('#atD').oninput = e => { deg = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 6.3 Trapezoid double-and-rotate slider
+    area_trap(box) {
+      let deg = 0;
+      function draw() {
+        box.innerHTML = `
+          <div class="lab-note">拖动滑块旋转第二个完全一样的梯形，看新底怎么变成 <strong>上底 a + 下底 b</strong>！</div>
+          <div class="lab-sliders">
+            <label>倒扣拼接：<strong>${deg}°</strong><input type="range" min="0" max="180" step="10" value="${deg}" id="atrD"/></label>
+          </div>
+          <svg viewBox="0 0 340 125" style="width:100%;max-width:380px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            <polygon points="60,95 170,95 145,25 85,25" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+            <g transform="rotate(${deg} 157.5 60)">
+              <polygon points="60,95 170,95 145,25 85,25" fill="#fde68a" fill-opacity="0.78" stroke="#d97706" stroke-width="2"/>
+            </g>
+            <text x="170" y="115" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">
+              ${deg === 180 ? '新底 = 上底(a) + 下底(b)，单个面积 = (a + b) × h ÷ 2！' : '拖到 180° 拼成大平行四边形！'}
+            </text>
+          </svg>`;
+        box.querySelector('#atrD').oninput = e => { deg = +e.target.value; draw(); };
+      }
+      draw();
+    },
+
+    // 6.4 2026 New Edition: Tessellation (有趣的密铺)
+    tessellate(box) {
+      const shapes = [
+        { n: 3, name: '正三角形', angle: 60, count: 6, ok: true, note: '60° × 6 = 360°，严丝合缝！可以密铺 ✅' },
+        { n: 4, name: '正方形', angle: 90, count: 4, ok: true, note: '90° × 4 = 360°，严丝合缝！可以密铺 ✅' },
+        { n: 5, name: '正五边形', angle: 108, count: 3, ok: false, note: '108° × 3 = 324°，剩下 36° 缺口铺不满！不能单独密铺 ❌' },
+        { n: 6, name: '正六边形', angle: 120, count: 3, ok: true, note: '120° × 3 = 360°，像蜂巢一样严丝合缝！可以密铺 ✅' }
+      ];
+      let idx = 2;
+      function draw() {
+        const s = shapes[idx];
+        const cx = 140, cy = 68, rad = 46;
+        let slices = '';
+        const colors = ['#60a5fa', '#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c'];
+        for (let k = 0; k < s.count; k++) {
+          const a0 = (k * s.angle - 90) * Math.PI / 180;
+          const a1 = ((k + 1) * s.angle - 90) * Math.PI / 180;
+          const x1 = cx + rad * Math.cos(a0), y1 = cy + rad * Math.sin(a0);
+          const x2 = cx + rad * Math.cos(a1), y2 = cy + rad * Math.sin(a1);
+          slices += `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${rad},${rad} 0 0,1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${colors[k % colors.length]}" stroke="#ffffff" stroke-width="2"/>`;
+        }
+        box.innerHTML = `
+          <div class="lab-note">2026 新版《有趣的密铺》实验室：点不同正多边形，看拼接点能不能刚好凑满 <strong>360°</strong>！</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            ${shapes.map((x, i) => `<button type="button" class="lab-tab ${i === idx ? 'on' : ''}" data-i="${i}">${x.name}(${x.angle}°)</button>`).join('')}
+          </div>
+          <svg viewBox="0 0 280 136" style="width:100%;max-width:300px;background:#fff;border-radius:14px;border:1px solid var(--border);">
+            <circle cx="${cx}" cy="${cy}" r="${rad}" fill="#ffe4e6" stroke="#fda4af" stroke-dasharray="4 3"/>
+            ${slices}
+            <circle cx="${cx}" cy="${cy}" r="4" fill="#1e293b"/>
+          </svg>
+          <div style="font-size:14px;font-weight:800;margin-top:6px;color:${s.ok ? '#16a34a' : '#e11d48'};">${s.note}</div>`;
+        box.querySelectorAll('.lab-tab').forEach(b => b.onclick = () => { idx = +b.dataset.i; draw(); });
+      }
+      draw();
+    },
+
+    // 7.1 Mystery bag: certain / possible / impossible
+    prob_bag(box) {
+      let red = 4, blue = 1, last = '点「摸一个球」试试看！';
+      function draw() {
+        const verdict = blue === 0 ? '一定摸出红球' : red === 0 ? '不可能摸出红球' : '可能摸出红球，也可能摸出蓝球';
+        box.innerHTML = `
+          <div class="lab-note">增减袋子里的红球和蓝球，亲手摸一摸，看什么时候「一定 / 可能 / 不可能」：</div>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="lab-tab" id="pbR1">🔴 红球 +1</button>
+            <button type="button" class="lab-tab" id="pbR0">🔴 红球 -1</button>
+            <button type="button" class="lab-tab" id="pbB1">🔵 蓝球 +1</button>
+            <button type="button" class="lab-tab" id="pbB0">🔵 蓝球 -1</button>
+            <button type="button" class="lab-tab on" id="pbPick">✋ 摸 1 个球</button>
+          </div>
+          <div class="lab-eq-card">
+            <div style="font-size:22px;letter-spacing:4px;">${'🔴'.repeat(red)}${'🔵'.repeat(blue)}</div>
+            <div style="font-size:15px;font-weight:900;color:#2563eb;margin-top:6px;">判断结论：${verdict}</div>
+            <div style="font-size:13.5px;color:var(--muted);margin-top:4px;">${last}</div>
+          </div>`;
+        box.querySelector('#pbR1').onclick = () => { if (red < 8) red++; draw(); };
+        box.querySelector('#pbR0').onclick = () => { if (red > 0 && red + blue > 1) red--; draw(); };
+        box.querySelector('#pbB1').onclick = () => { if (blue < 8) blue++; draw(); };
+        box.querySelector('#pbB0').onclick = () => { if (blue > 0 && red + blue > 1) blue--; draw(); };
+        box.querySelector('#pbPick').onclick = () => {
+          const isRed = Math.random() * (red + blue) < red;
+          last = isRed ? '刚刚摸出了 🔴 红球！' : '刚刚摸出了 🔵 蓝球！';
+          draw();
+        };
+      }
+      draw();
+    },
+
+    // 7.2 Spinner wheel probability
+    prob_wheel(box) {
+      let red = 5, yellow = 2, blue = 1;
+      let stats = { r: 0, y: 0, b: 0 };
+      function spin(times) {
+        for (let i = 0; i < times; i++) {
+          const roll = Math.random() * 8;
+          if (roll < red) stats.r++;
+          else if (roll < red + yellow) stats.y++;
+          else stats.b++;
+        }
+        draw();
+      }
+      function draw() {
+        box.innerHTML = `
+          <div class="lab-note">当前 8 等分转盘（🔴5份 · 🟡2份 · 🔵1份），点「连转 20 次」看面积越大是不是转到越多！</div>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <button type="button" class="lab-tab on" id="pw1">🎯 转 1 次</button>
+            <button type="button" class="lab-tab on" id="pw20">⚡ 连转 20 次</button>
+            <button type="button" class="lab-tab" id="pwClr">↺ 清零统计</button>
+          </div>
+          <div class="lab-eq-card">
+            <div style="display:flex;justify-content:center;gap:18px;font-size:16px;font-weight:900;">
+              <span style="color:#e11d48;">🔴 红(5份)：${stats.r} 次</span>
+              <span style="color:#ca8a04;">🟡 黄(2份)：${stats.y} 次</span>
+              <span style="color:#2563eb;">🔵 蓝(1份)：${stats.b} 次</span>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-top:6px;">
+              共转 ${stats.r + stats.y + stats.b} 次 —— 份数越多，转到的可能性越大；但单次仍有偶然性！
+            </div>
+          </div>`;
+        box.querySelector('#pw1').onclick = () => spin(1);
+        box.querySelector('#pw20').onclick = () => spin(20);
+        box.querySelector('#pwClr').onclick = () => { stats = { r: 0, y: 0, b: 0 }; draw(); };
+      }
+      draw();
+    }
+  };
+})();
+</script>
+  <script>(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'math_shuyoufang_g5a_2026_v1';
+  const UNITS = window.__MATH_UNITS__ || [];
+  const ALL_TOPICS = [];
+  const TOPIC_MAP = {};
+
+  UNITS.forEach(u => {
+    u.topics.forEach(t => {
+      const full = { ...t, unit: u.unit, unitTitle: u.unitTitle, unitIcon: u.unitIcon };
+      ALL_TOPICS.push(full);
+      TOPIC_MAP[t.id] = full;
+    });
+  });
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        return {
+          progress: d.progress || {}, // { topicId: { s1:bool, s2:number, s3:bool } }
+          wrongMap: d.wrongMap || {}  // { "topicId:qIdx": { topicId, qIdx, picked } }
+        };
+      }
+    } catch (e) {}
+    return { progress: {}, wrongMap: {} };
+  }
+
+  let store = loadStore();
+  function saveStore() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function getProg(tid) {
+    if (!store.progress[tid]) store.progress[tid] = { s1: false, s2: 0, s3: false };
+    return store.progress[tid];
+  }
+
+  function isMastered(tid) {
+    const p = store.progress[tid];
+    return !!(p && p.s3);
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function rich(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  // Soft synth audio feedback
+  let actx = null;
+  function beep(notes) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      if (!actx) actx = new C();
+      if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime;
+      notes.forEach(([f, st, d, ty]) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = ty || 'sine';
+        o.frequency.setValueAtTime(f, t0 + st);
+        g.gain.setValueAtTime(0.001, t0 + st);
+        g.gain.exponentialRampToValueAtTime(0.11, t0 + st + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + st + d);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0 + st); o.stop(t0 + st + d + 0.02);
+      });
+    } catch (e) {}
+  }
+
+  function updateTopbar() {
+    const wc = Object.keys(store.wrongMap).length;
+    document.getElementById('btnWrongBook').textContent = `📕 错题本 (${wc})`;
+  }
+
+  function showView(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    updateTopbar();
+    if (id === 'viewHome') renderHome();
+    if (id === 'viewWrong') renderWrongBook();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // --- Home Directory ---
+  function renderHome() {
+    const masteredTotal = ALL_TOPICS.filter(t => isMastered(t.id)).length;
+    document.getElementById('homeMastered').textContent = `${masteredTotal} / ${ALL_TOPICS.length}`;
+
+    const list = document.getElementById('unitList');
+    list.innerHTML = '';
+
+    UNITS.forEach(u => {
+      const doneInUnit = u.topics.filter(t => isMastered(t.id)).length;
+      const block = document.createElement('div');
+      block.className = 'card unit-block';
+      block.innerHTML = `
+        <div class="unit-head">
+          <h2><span>${u.unitIcon}</span><span>${u.unitTitle}</span></h2>
+          <span class="unit-sub">${u.unitSub} · 已搞透 ${doneInUnit}/${u.topics.length}</span>
+        </div>
+        <div class="topic-grid">
+          ${u.topics.map(t => {
+            const p = store.progress[t.id] || {};
+            const m = !!p.s3;
+            return `
+              <button type="button" class="topic-card ${m ? 'mastered' : ''}" data-tid="${t.id}">
+                <div class="topic-top">
+                  <span class="topic-badge">${m ? '🎓 已搞透' : '去闯三关'}</span>
+                  <span style="font-size:12px; color:var(--muted); font-weight:700;">${p.s2 ? `三题对 ${p.s2}/3` : '3道阶梯题'}</span>
+                </div>
+                <div class="topic-name">${t.title}</div>
+                <div class="topic-tag">${t.tag}</div>
+                <div class="step-dots">
+                  <span class="${p.s1 ? 'done' : ''}">${p.s1 ? '✓' : '○'} 看一点</span>
+                  <span class="${p.s2 >= 3 ? 'done' : ''}">${p.s2 >= 3 ? '✓' : '○'} 做三道</span>
+                  <span class="${p.s3 ? 'done' : ''}">${p.s3 ? '✓' : '○'} 当小老师</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+      block.querySelectorAll('[data-tid]').forEach(btn => {
+        btn.addEventListener('click', () => openTopic(btn.getAttribute('data-tid'), 1));
+      });
+      list.appendChild(block);
+    });
+  }
+
+  // --- Topic 3-Step Flow ---
+  let curTopic = null;
+  let curStep = 1;
+  let quizAnswers = [];
+
+  function openTopic(tid, step) {
+    curTopic = TOPIC_MAP[tid];
+    if (!curTopic) return;
+    document.getElementById('tpUnitLabel').textContent = `${curTopic.unitIcon} ${curTopic.unitTitle}`;
+    document.getElementById('tpTitle').textContent = curTopic.title;
+    quizAnswers = [null, null, null];
+    showView('viewTopic');
+    setStep(step || 1);
+  }
+
+  function refreshStepTabs() {
+    const p = getProg(curTopic.id);
+    const tabs = [
+      { id: 'tabStep1', s: 1, done: p.s1 },
+      { id: 'tabStep2', s: 2, done: p.s2 >= 3 },
+      { id: 'tabStep3', s: 3, done: p.s3 }
+    ];
+    tabs.forEach(t => {
+      const el = document.getElementById(t.id);
+      el.className = 'step-tab' + (curStep === t.s ? ' active' : t.done ? ' done' : '');
+    });
+  }
+
+  function setStep(s) {
+    curStep = s;
+    document.getElementById('paneStep1').style.display = s === 1 ? '' : 'none';
+    document.getElementById('paneStep2').style.display = s === 2 ? '' : 'none';
+    document.getElementById('paneStep3').style.display = s === 3 ? '' : 'none';
+
+    if (s === 1) {
+      getProg(curTopic.id).s1 = true;
+      saveStore();
+      const labBox = document.getElementById('labContainer');
+      labBox.innerHTML = '';
+      const fn = window.__MATH_LABS__ && window.__MATH_LABS__[curTopic.lab];
+      if (fn) fn(labBox);
+      document.getElementById('ruleBox').innerHTML = `<strong>💡 一句话核心规律：</strong>${rich(curTopic.rule)}`;
+    } else if (s === 2) {
+      renderThreeQuestions();
+    } else if (s === 3) {
+      renderLittleTeacher();
+    }
+    refreshStepTabs();
+  }
+
+  function renderThreeQuestions() {
+    const box = document.getElementById('quizContainer');
+    box.innerHTML = curTopic.questions.map((q, qi) => `
+      <div class="q-card" data-qi="${qi}">
+        <span class="lvl-badge lvl-${q.lvl}">第 ${qi + 1} 题 · ${q.lvl}关</span>
+        <p class="q-stem">${rich(q.q)}</p>
+        <div class="q-opts">
+          ${q.opts.map((o, oi) => `<button type="button" class="q-opt" data-qi="${qi}" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${rich(o)}</button>`).join('')}
+        </div>
+        <div class="q-exp" id="qExp_${qi}"></div>
+      </div>
+    `).join('');
+
+    box.querySelectorAll('.q-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        const oi = Number(btn.dataset.oi);
+        if (quizAnswers[qi] !== null) return;
+        const q = curTopic.questions[qi];
+        const ok = oi === q.ans;
+        quizAnswers[qi] = ok;
+
+        const card = box.querySelector(`.q-card[data-qi="${qi}"]`);
+        card.querySelectorAll('.q-opt').forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add('ok');
+          else if (idx === oi && !ok) b.classList.add('err');
+        });
+
+        const exp = document.getElementById(`qExp_${qi}`);
+        exp.className = 'q-exp show';
+        exp.innerHTML = `<strong>${ok ? '✅ 答对啦！' : '❌ 差点就对了！'}</strong> ${rich(q.exp)}`;
+
+        const wKey = `${curTopic.id}:${qi}`;
+        if (ok) {
+          delete store.wrongMap[wKey];
+          beep([[587, 0, 0.1], [880, 0.08, 0.15]]);
+        } else {
+          store.wrongMap[wKey] = { topicId: curTopic.id, qIdx: qi, picked: q.opts[oi] };
+          beep([[280, 0, 0.13, 'triangle'], [220, 0.11, 0.18, 'triangle']]);
+        }
+
+        const rightNow = quizAnswers.filter(x => x === true).length;
+        const p = getProg(curTopic.id);
+        p.s2 = Math.max(p.s2 || 0, rightNow);
+        saveStore();
+        updateTopbar();
+        refreshStepTabs();
+      });
+    });
+  }
+
+  function renderLittleTeacher() {
+    const promptsEl = document.getElementById('teachPrompts');
+    promptsEl.innerHTML = curTopic.teachPrompts.map((p, i) => `
+      <div class="teach-item">🎤 小老师任务 ${i + 1}：${rich(p)}</div>
+    `).join('');
+
+    const keyEl = document.getElementById('teachKey');
+    keyEl.className = 'teach-key';
+    keyEl.innerHTML = `<strong>👨‍👩‍👧 家长核对要点：</strong><br />${rich(curTopic.teachKey)}`;
+    document.getElementById('btnToggleKey').textContent = '👀 家长展开核对要点';
+
+    const p = getProg(curTopic.id);
+    const badgeBtn = document.getElementById('btnGrantBadge');
+    badgeBtn.textContent = p.s3 ? '🎓 已获得小老师勋章（已搞透）' : '🏆 讲明白啦！点亮「已搞透」勋章';
+
+    const curIdx = ALL_TOPICS.findIndex(t => t.id === curTopic.id);
+    const nextBtn = document.getElementById('btnNextTopic');
+    if (curIdx >= 0 && curIdx + 1 < ALL_TOPICS.length) {
+      nextBtn.style.display = '';
+      nextBtn.onclick = () => openTopic(ALL_TOPICS[curIdx + 1].id, 1);
+    } else {
+      nextBtn.style.display = 'none';
+    }
+  }
+
+  // --- Wrong Book ---
+  function renderWrongBook() {
+    const listEl = document.getElementById('wrongList');
+    const entries = Object.entries(store.wrongMap);
+    if (!entries.length) {
+      listEl.innerHTML = `
+        <div style="text-align:center; padding:34px 16px; background:var(--soft); border-radius:18px;">
+          <div style="font-size:42px; margin-bottom:8px;">🌟</div>
+          <h3 style="margin:0 0 6px;">错题本是空的！</h3>
+          <p style="margin:0; font-size:14px; color:var(--muted);">继续去攻克更多知识点吧，遇到易错题会自动收进这里。</p>
+        </div>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(([key, info]) => {
+      const t = TOPIC_MAP[info.topicId];
+      if (!t || !t.questions[info.qIdx]) return '';
+      const q = t.questions[info.qIdx];
+      return `
+        <div class="q-card" data-wkey="${key}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <span class="lvl-badge lvl-${q.lvl}" style="margin:0;">${t.unitIcon} ${t.title} · ${q.lvl}关</span>
+            <button class="chip-btn" data-goto="${t.id}" type="button" style="font-size:12.5px; padding:5px 11px;">回去看演示</button>
+          </div>
+          <p class="q-stem">${rich(q.q)}</p>
+          <div class="q-opts">
+            ${q.opts.map((o, oi) => `<button type="button" class="q-opt" data-wkey="${key}" data-oi="${oi}">${String.fromCharCode(65 + oi)}. ${rich(o)}</button>`).join('')}
+          </div>
+          <div class="q-exp" id="wExp_${key.replace(':', '_')}"></div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-goto]').forEach(b => {
+      b.addEventListener('click', () => openTopic(b.getAttribute('data-goto'), 1));
+    });
+
+    listEl.querySelectorAll('.q-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-wkey');
+        const oi = Number(btn.dataset.oi);
+        const info = store.wrongMap[key];
+        if (!info) return;
+        const q = TOPIC_MAP[info.topicId].questions[info.qIdx];
+        const ok = oi === q.ans;
+        const card = listEl.querySelector(`.q-card[data-wkey="${key}"]`);
+        card.querySelectorAll('.q-opt').forEach((b, idx) => {
+          b.disabled = true;
+          if (idx === q.ans) b.classList.add('ok');
+          else if (idx === oi && !ok) b.classList.add('err');
+        });
+        const exp = document.getElementById(`wExp_${key.replace(':', '_')}`);
+        exp.className = 'q-exp show';
+        if (ok) {
+          delete store.wrongMap[key];
+          saveStore();
+          updateTopbar();
+          beep([[587, 0, 0.1], [880, 0.08, 0.15]]);
+          exp.innerHTML = `<strong>🎉 消灭成功！已自动移出错题本。</strong> ${rich(q.exp)}`;
+        } else {
+          beep([[280, 0, 0.13, 'triangle'], [220, 0.11, 0.18, 'triangle']]);
+          exp.innerHTML = `<strong>💡 再琢磨一下：</strong> ${rich(q.exp)}`;
+        }
+      });
+    });
+  }
+
+  // --- Wire Static Controls ---
+  document.getElementById('btnHomeBrand').addEventListener('click', () => showView('viewHome'));
+  document.getElementById('btnBackHome').addEventListener('click', () => showView('viewHome'));
+  document.getElementById('btnWrongBack').addEventListener('click', () => showView('viewHome'));
+  document.getElementById('btnWrongBook').addEventListener('click', () => showView('viewWrong'));
+
+  document.getElementById('tabStep1').addEventListener('click', () => setStep(1));
+  document.getElementById('tabStep2').addEventListener('click', () => setStep(2));
+  document.getElementById('tabStep3').addEventListener('click', () => setStep(3));
+  document.getElementById('btnToStep2').addEventListener('click', () => setStep(2));
+  document.getElementById('btnToStep3').addEventListener('click', () => setStep(3));
+  document.getElementById('btnRedo3').addEventListener('click', () => { quizAnswers = [null, null, null]; renderThreeQuestions(); });
+
+  document.getElementById('btnToggleKey').addEventListener('click', () => {
+    const el = document.getElementById('teachKey');
+    const shown = el.classList.toggle('show');
+    document.getElementById('btnToggleKey').textContent = shown ? '🙈 收起核对要点' : '👀 家长展开核对要点';
+  });
+
+  document.getElementById('btnGrantBadge').addEventListener('click', () => {
+    if (!curTopic) return;
+    getProg(curTopic.id).s3 = true;
+    saveStore();
+    beep([[523, 0, 0.1], [659, 0.09, 0.1], [784, 0.18, 0.12], [1046, 0.28, 0.28]]);
+    refreshStepTabs();
+    renderLittleTeacher();
+  });
+
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '数有方-五上数学学习记录.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('btnImport').addEventListener('click', () => document.getElementById('fileImport').click());
+  document.getElementById('fileImport').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const d = JSON.parse(String(r.result || '{}'));
+        store.progress = Object.assign({}, store.progress, d.progress || {});
+        store.wrongMap = Object.assign({}, store.wrongMap, d.wrongMap || {});
+        saveStore();
+        renderWrongBook();
+        updateTopbar();
+        alert('数学学习记录已恢复！');
+      } catch (err) { alert('文件格式不对'); }
+      e.target.value = '';
+    };
+    r.readAsText(f, 'utf-8');
+  });
+  document.getElementById('btnReset').addEventListener('click', () => {
+    if (confirm('确定重置全部知识点进度和错题本吗？')) {
+      store = { progress: {}, wrongMap: {} };
+      saveStore();
+      renderWrongBook();
+      updateTopbar();
+    }
+  });
+
+  updateTopbar();
+  renderHome();
+})();
+</script>
+  <script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
